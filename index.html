@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI Atlas Passive Income Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #a78bfa;
+            --accent: #f59e0b;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(15, 23, 42, 0) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Atlas Section */
+        .atlas-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .atlas-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .atlas-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Strategies Section */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .strategy-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .strategy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .revenue-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .money-indicator {
+            display: flex;
+            margin: 1rem 0;
+        }
+
+        .money-icon {
+            color: var(--accent);
+            margin-right: 2px;
+        }
+
+        .strategy-content {
+            color: var(--text-secondary);
+        }
+
+        .strategy-action {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .action-button {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .action-button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Timeline Section */
+        .timeline-container {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--dark-bg);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -30px;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Revenue Chart */
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .revenue-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            margin-top: 2rem;
+        }
+
+        .chart-bar {
+            width: 60px;
+            background: linear-gradient(to top, var(--primary), var(--secondary));
+            border-radius: 0.5rem 0.5rem 0 0;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            transform: scaleY(1.05);
+            box-shadow: 0 -5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .chart-value {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Skills Chart */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .resource-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-date {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .revenue-chart {
+                height: 200px;
+            }
+
+            .chart-bar {
+                width: 40px;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>OpenAI Atlas Guide</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#atlas">About Atlas</a></li>
+                <li><a href="#strategies">Strategies</a></li>
+                <li><a href="#action-plan">Action Plan</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Comprehensive Guide: Making Money Online Passively with OpenAI Atlas</h1>
+            <p>Based on comprehensive document analysis, we provide detailed explanations, examples, and actionable strategies for generating passive income using AI technologies like OpenAI Atlas.</p>
+            <a href="#strategies" class="cta-button">Explore Strategies</a>
+        </div>
+    </section>
+
+    <!-- Atlas Section -->
+    <section id="atlas" class="container">
+        <h2 class="section-title">Understanding OpenAI Atlas: The Foundation</h2>
+        <p class="section-subtitle">OpenAI Atlas is an AI-powered browser built on the Chromium engine, launched on October 21, 2025. It's currently free and available on macOS (with Windows, iOS, and Android versions coming soon).</p>
+        
+        <div class="atlas-card">
+            <h3>What is OpenAI Atlas?</h3>
+            <p>Atlas itself won't pay you directly—it's a demonstration of AI capabilities you can leverage to build profitable businesses.</p>
+            
+            <div class="atlas-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div>
+                        <h4>ChatGPT Sidebar</h4>
+                        <p>Accessible on any webpage for instant AI assistance</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4>Agent Mode</h4>
+                        <p>For paid subscribers that can autonomously navigate websites</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Form Filling</h4>
+                        <p>Automatically complete forms and transactions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div>
+                        <h4>Multi-step Tasks</h4>
+                        <p>Execute complex workflows autonomously</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategies Section -->
+    <section id="strategies" class="container">
+        <h2 class="section-title">7 Proven Passive Income Strategies</h2>
+        <p class="section-subtitle">Explore these proven strategies to generate passive income using AI technologies like OpenAI Atlas</p>
+        
+        <div class="strategies-grid">
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">AI Automation Agency</h3>
+                    <span class="revenue-badge">$10K-$50K/project</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Build an agency that automates business workflows using AI. Major consulting firms like Boston Consulting Group now generate 20% of their revenue from AI services.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('automation')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">Custom AI Workflows</h3>
+                    <span class="revenue-badge">$10-$99/month</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Build reusable automation workflows that solve specific problems, then sell them as subscription products using tools like n8n, Make.com, and Zapier.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('workflows')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">Custom GPT Creation</h3>
+                    <span class="revenue-badge">$2K-$10K/GPT</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Charge businesses directly to build custom GPTs for customer support, sales proposals, or internal knowledge bases. Two approaches: direct client work or lead generation tools.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('gpt')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">Micro-SaaS Products</h3>
+                    <span class="revenue-badge">$2K-$10K+/month</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Focused software solutions solving specific problems through AI automation. Build with no-code tools like Bubble or FlutterFlow, integrate with OpenAI API.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('saas')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">AI Consulting & Training</h3>
+                    <span class="revenue-badge">$150-$500/hour</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Transition from freelancer to consultant by analyzing operations, identifying automation opportunities, and designing comprehensive roadmaps. Create educational products too.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('consulting')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">AI-Powered Content</h3>
+                    <span class="revenue-badge">$500-$3K/client</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Offer ongoing content creation with AI assistance or create AI-generated digital products for print-on-demand platforms like Redbubble, TeeSpring, or Etsy.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('content')">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <h3 class="strategy-title">Affiliate Marketing</h3>
+                    <span class="revenue-badge">$1K-$10K+/month</span>
+                </div>
+                <div class="money-indicator">
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                    <i class="fas fa-dollar-sign money-icon"></i>
+                </div>
+                <p class="strategy-content">Use AI to create high-quality content that drives affiliate sales. Build an AI tool review site, create comparison guides, and produce video content with AI avatars.</p>
+                <div class="strategy-action">
+                    <button class="action-button" onclick="openModal('affiliate')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Plan Section -->
+    <section id="action-plan" class="container">
+        <h2 class="section-title">Practical 24-Week Action Plan</h2>
+        <p class="section-subtitle">Follow this structured timeline to build your passive income business with AI</p>
+        
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Phase 1: Foundation (Weeks 1-4)</h3>
+                    <p>Develop skills, research your market, and create a one-page business plan outlining your chosen strategy and target market.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Weeks 1-4</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Phase 2: Proof of Concept (Weeks 5-12)</h3>
+                    <p>Build your solution, get first clients at discounted rates, and document detailed case studies with quantified results.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Weeks 5-12</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Phase 3: Refinement & Marketing (Weeks 13-24)</h3>
+                    <p>Standardize offerings, create content marketing, and begin active outreach to secure 5-10 paying clients at standard rates.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Weeks 13-24</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Phase 4: Scaling (Months 7-12)</h3>
+                    <p>Systematize operations, increase prices, explore passive elements, and consider team building to reach $5K-$10K/month with 15-20 hours/week.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Months 7-12</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3 class="chart-title">Realistic Revenue Timeline</h3>
+            <div class="revenue-chart">
+                <div class="chart-bar" style="height: 20%">
+                    <span class="chart-value">$0-$2K</span>
+                    <span class="chart-label">Months 1-3</span>
+                </div>
+                <div class="chart-bar" style="height: 40%">
+                    <span class="chart-value">$2K-$5K</span>
+                    <span class="chart-label">Months 4-6</span>
+                </div>
+                <div class="chart-bar" style="height: 60%">
+                    <span class="chart-value">$5K-$8K</span>
+                    <span class="chart-label">Months 7-9</span>
+                </div>
+                <div class="chart-bar" style="height: 80%">
+                    <span class="chart-value">$8K-$15K</span>
+                    <span class="chart-label">Months 10-12</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Critical Realities Section -->
+    <section class="container">
+        <h2 class="section-title">Critical Realities & Challenges</h2>
+        <p class="section-subtitle">Understanding the realities of building passive income with AI</p>
+        
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-header">
+                    <h3>The "Passive" Income Myth</h3>
+                    <span>Reality Check</span>
+                </div>
+                <p>True "set-and-forget" passive income is rare. Most successful entrepreneurs invest 5-20 hours weekly even after establishing their businesses.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 75%"></div>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary)">75% active work initially</p>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <h3>Competition & Differentiation</h3>
+                    <span>Market Reality</span>
+                </div>
+                <p>With 3 million+ custom GPTs in the marketplace, specialization beats generalization. Focus on deep niche expertise for higher prices and less competition.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary)">90% value in specialization</p>
+            </div>
+            
+            <div class="skill-item">
+                <div class="skill-header">
+                    <h3>Required Skills Investment</h3>
+                    <span>Time to Competence</span>
+                </div>
+                <p>Minimum skills needed: prompt engineering, automation platforms, business fundamentals, and ability to learn quickly as AI evolves rapidly.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 60%"></div>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary)">2-4 months consistent learning</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="container">
+        <h2 class="section-title">Resources & Next Steps</h2>
+        <p class="section-subtitle">Essential resources to kickstart your AI passive income journey</p>
+        
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="resource-title">Free Learning Resources</h3>
+                <ul class="resource-list">
+                    <li>YouTube Channels: AI Automation strategies</li>
+                    <li>Communities: r/AI_Agents, r/ChatGPT</li>
+                    <li>AI automation Facebook groups</li>
+                    <li>LinkedIn groups for your niche</li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 class="resource-title">Paid Tools to Start</h3>
+                <ul class="resource-list">
+                    <li>Month 1-2: ChatGPT Plus ($20/month)</li>
+                    <li>Month 3-6: Automation platform ($50-$100/month)</li>
+                    <li>Email marketing tool ($30/month)</li>
+                    <li>Video creation tools ($50/month)</li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="resource-title">Immediate Actions</h3>
+                <ul class="resource-list">
+                    <li>Choose your primary strategy</li>
+                    <li>Set up your learning path</li>
+                    <li>Identify your niche</li>
+                    <li>Start daily ChatGPT practice</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Guide</h3>
+                    <p>Comprehensive resource for generating passive income using AI technologies like OpenAI Atlas.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#atlas">About Atlas</a></li>
+                        <li><a href="#strategies">Strategies</a></li>
+                        <li><a href="#action-plan">Action Plan</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenAI Atlas Passive Income Guide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        function openModal(strategy) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            const content = {
+                automation: {
+                    title: 'AI Automation Agency',
+                    tabs: ['Overview', 'Action Steps', 'Success Pattern'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Build an agency that automates business workflows using AI. Major consulting firms like Boston Consulting Group now generate 20% of their revenue from AI services.</p>
+                        <h4>Revenue Potential:</h4>
+                        <ul>
+                            <li>$10,000-$50,000 per project</li>
+                            <li>$500-$5,000/month recurring</li>
+                        </ul>`,
+                        `<h3>Action Steps</h3>
+                        <h4>Phase 1: Specialize</h4>
+                        <ul>
+                            <li>Choose a specific industry (dental offices, real estate agencies, e-commerce stores)</li>
+                            <li>Focus on particular pain points (lead qualification, customer onboarding, data entry)</li>
+                        </ul>
+                        <h4>Phase 2: Create Demonstrations</h4>
+                        <p>Use Atlas's agent mode to showcase live automation during sales presentations.</p>
+                        <h4>Phase 3: Pricing Strategy</h4>
+                        <ul>
+                            <li>Entry-level: $2,000-$5,000 for basic workflow automation</li>
+                            <li>Comprehensive: $10,000-$50,000 for multi-tool integration</li>
+                            <li>Recurring: $500-$5,000/month for maintenance and optimization</li>
+                        </ul>`,
+                        `<h3>Real Success Pattern</h3>
+                        <p>One entrepreneur specialized in automating email responses for consulting firms, charging $15,000 for setup + $2,500/month maintenance. Within 8 months, they had 6 clients generating $15,000/month recurring revenue.</p>
+                        <h4>Key Success Factors:</h4>
+                        <ul>
+                            <li>Industry specialization</li>
+                            <li>Clear ROI demonstration</li>
+                            <li>Recurring revenue model</li>
+                        </ul>`
+                    ]
+                },
+                workflows: {
+                    title: 'Custom AI Workflows',
+                    tabs: ['Overview', 'Example', 'Protection Strategy'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Build reusable automation workflows that solve specific problems, then sell them as subscription products.</p>
+                        <h4>Tools to Use:</h4>
+                        <ul>
+                            <li>n8n</li>
+                            <li>Make.com</li>
+                            <li>Zapier</li>
+                        </ul>
+                        <h4>Revenue Potential:</h4>
+                        <p>$10-$99/month per subscriber</p>`,
+                        `<h3>Action Example: "Email Triage AI"</h3>
+                        <h4>Problem:</h4>
+                        <p>Executives waste 2+ hours daily sorting emails</p>
+                        <h4>Solution:</h4>
+                        <ol>
+                            <li>Build a workflow that analyzes incoming emails</li>
+                            <li>Categorizes by urgency</li>
+                            <li>Auto-drafts responses for routine inquiries</li>
+                            <li>Flags critical messages</li>
+                        </ol>
+                        <h4>Packaging:</h4>
+                        <p>Package as a subscription: $49/month</p>
+                        <p>Market to specific niches (lawyers, consultants, executives)</p>`,
+                        `<h3>Protection Strategy</h3>
+                        <ul>
+                            <li>Offer "done-with-you" implementation</li>
+                            <li>Build custom frontends hiding underlying logic</li>
+                            <li>Use white-label platforms</li>
+                        </ul>
+                        <h4>Timeline:</h4>
+                        <p>2-4 weeks to build, 3-6 months to reach $2,000/month</p>`
+                    ]
+                },
+                gpt: {
+                    title: 'Custom GPT Creation',
+                    tabs: ['Overview', 'Direct Client Work', 'Lead Generation'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Charge businesses directly to build custom GPTs rather than waiting for OpenAI's uncertain revenue sharing.</p>
+                        <h4>Revenue Potential:</h4>
+                        <p>$2,000-$10,000 per custom GPT + maintenance fees</p>`,
+                        `<h3>Direct Client Work</h3>
+                        <h4>Example Services:</h4>
+                        <ul>
+                            <li>Customer support GPT: Handles FAQs, troubleshooting (Value: $3,000-$5,000)</li>
+                            <li>Sales proposal generator: Creates customized proposals (Value: $4,000-$8,000)</li>
+                            <li>Internal knowledge base: Answers employee questions (Value: $5,000-$10,000)</li>
+                        </ul>
+                        <h4>Action Plan:</h4>
+                        <ol>
+                            <li>Create 2-3 sample GPTs in different niches</li>
+                            <li>Document time/cost savings they provide</li>
+                            <li>Approach businesses in those niches with case studies</li>
+                            <li>Charge project fee + monthly maintenance ($200-$500/month)</li>
+                        </ol>`,
+                        `<h3>Lead Generation Tool</h3>
+                        <p>Create popular public GPTs that drive traffic to your paid services.</p>
+                        <h4>Example:</h4>
+                        <ul>
+                            <li>Build a "Real Estate Listing Description Generator"</li>
+                            <li>Get 1,000+ users</li>
+                            <li>Include subtle calls-to-action for custom implementation services</li>
+                            <li>Convert 2-3% to paying clients ($2,000-$5,000 each)</li>
+                        </ul>`
+                    ]
+                },
+                saas: {
+                    title: 'Micro-SaaS Products',
+                    tabs: ['Overview', 'Success Formula', 'Real Example'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Focused software solutions solving specific problems through AI automation, typically with monthly subscription models.</p>
+                        <h4>Revenue Potential:</h4>
+                        <p>$2,000-$10,000+/month recurring</p>`,
+                        `<h3>Success Formula</h3>
+                        <h4>1. Identify a Narrow Problem</h4>
+                        <ul>
+                            <li>AI customer service bot specifically for Shopify stores selling physical products</li>
+                            <li>Email management for real estate agents</li>
+                            <li>Social media content scheduler for fitness coaches</li>
+                        </ul>
+                        <h4>2. Build with No-Code Tools</h4>
+                        <ul>
+                            <li>Bubble or FlutterFlow for the interface</li>
+                            <li>OpenAI API for intelligence</li>
+                            <li>Zapier/Make.com for integrations</li>
+                        </ul>
+                        <h4>3. Pricing Model</h4>
+                        <ul>
+                            <li>Tier 1: $29/month (basic features)</li>
+                            <li>Tier 2: $79/month (advanced features)</li>
+                            <li>Tier 3: $149/month (white-label/agency)</li>
+                        </ul>`,
+                        `<h3>Real Example: "PropertyAI"</h3>
+                        <ul>
+                            <li>Generates property descriptions from photos</li>
+                            <li>Targets real estate agents</li>
+                            <li>Pricing: $49/month</li>
+                            <li>Development time: 3 months</li>
+                            <li>Current revenue: $8,400/month (175 subscribers)</li>
+                            <li>Monthly maintenance: ~10 hours</li>
+                        </ul>
+                        <h4>Timeline to Profitability:</h4>
+                        <p>6-9 months</p>`
+                    ]
+                },
+                consulting: {
+                    title: 'AI Consulting & Training',
+                    tabs: ['Overview', 'Transition Strategy', 'Educational Products'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Position yourself as an expert rather than just an executor, commanding higher rates for strategic guidance.</p>
+                        <h4>Revenue Potential:</h4>
+                        <p>$150-$500/hour or $5,000-$50,000 per project</p>`,
+                        `<h3>Transition Strategy: Freelancer → Consultant</h3>
+                        <h4>Freelancer Approach:</h4>
+                        <p>"I'll build you this automation workflow for $3,000"</p>
+                        <h4>Consultant Approach:</h4>
+                        <p>"Let me analyze your operations, identify automation opportunities, and design a comprehensive roadmap—$15,000 for strategy, then ongoing implementation"</p>
+                        <h4>Building Credibility:</h4>
+                        <ul>
+                            <li><strong>Month 1-3:</strong> Take 3-5 freelance projects at lower rates ($1,500-$3,000)</li>
+                            <li><strong>Month 4-6:</strong> Raise rates to $5,000-$10,000 per project</li>
+                            <li><strong>Month 7-12:</strong> Transition to retainer model ($5,000-$15,000/month)</li>
+                        </ul>`,
+                        `<h3>Educational Products</h3>
+                        <h4>Create Online Courses:</h4>
+                        <p>Platform: Udemy, Teachable, Coursebox</p>
+                        <h4>Profitable Course Topics:</h4>
+                        <ul>
+                            <li>"Build AI Chatbots for Small Businesses" ($97)</li>
+                            <li>"Automate Your Agency with AI Workflows" ($197)</li>
+                            <li>"Custom GPT Development Masterclass" ($297)</li>
+                        </ul>
+                        <h4>Economics:</h4>
+                        <ul>
+                            <li>Development: 2-4 weeks</li>
+                            <li>Evergreen sales: $500-$3,000/month per course</li>
+                            <li>Build portfolio of 3-5 courses: $2,000-$10,000/month</li>
+                        </ul>`
+                    ]
+                },
+                content: {
+                    title: 'AI-Powered Content Creation',
+                    tabs: ['Overview', 'Subscription Service', 'Digital Products'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Leverage AI to create content at scale, either as a service or for your own digital products.</p>
+                        <h4>Revenue Potential:</h4>
+                        <p>$500-$3,000/month per client</p>`,
+                        `<h3>Subscription Content Service</h3>
+                        <p>Offer ongoing content creation with AI assistance:</p>
+                        <h4>Package Example:</h4>
+                        <ul>
+                            <li>8 blog posts/month</li>
+                            <li>20 social media posts</li>
+                            <li>4 email newsletters</li>
+                            <li>Price: $1,500/month</li>
+                            <li>Your time: ~8 hours/month (AI does heavy lifting)</li>
+                        </ul>
+                        <h4>Scaling Strategy:</h4>
+                        <ol>
+                            <li>Create templates for each content type</li>
+                            <li>Build AI-powered workflows for research, drafting, editing</li>
+                            <li>Handle 5-10 clients with 20-30 hours/week</li>
+                            <li>Revenue: $7,500-$15,000/month</li>
+                        </ol>`,
+                        `<h3>AI-Generated Digital Products</h3>
+                        <h4>Print-on-Demand:</h4>
+                        <ul>
+                            <li>Use AI tools (Midjourney, Leonardo AI, DALL-E)</li>
+                            <li>Create designs for t-shirts, mugs, phone cases</li>
+                            <li>Upload to Redbubble, TeeSpring, Etsy</li>
+                            <li>Passive sales: $500-$2,000/month after building 100+ designs</li>
+                        </ul>
+                        <h4>Action Plan:</h4>
+                        <ol>
+                            <li>Identify niche (gaming, pet lovers, motivational quotes)</li>
+                            <li>Generate 50 cohesive designs in 2-3 weeks</li>
+                            <li>Optimize listings with keywords</li>
+                            <li>Add 10-20 new designs monthly</li>
+                            <li>Scale across multiple platforms</li>
+                        </ol>`
+                    ]
+                },
+                affiliate: {
+                    title: 'Affiliate Marketing with AI Content',
+                    tabs: ['Overview', 'Example Setup', 'Revenue Growth'],
+                    content: [
+                        `<h3>Overview</h3>
+                        <p>Use AI to create high-quality content that drives affiliate sales.</p>
+                        <h4>Revenue Potential:</h4>
+                        <p>$1,000-$10,000+/month</p>`,
+                        `<h3>Example: AI Tool Review Site</h3>
+                        <h4>Setup (Month 1-2):</h4>
+                        <ol>
+                            <li>Choose niche (AI tools, productivity software, design resources)</li>
+                            <li>Use ChatGPT/Atlas to research and write comprehensive reviews</li>
+                            <li>Build comparison guides ("Best AI Writing Tools 2025")</li>
+                            <li>Create video content with AI avatars (Synthesia)</li>
+                        </ol>
+                        <h4>Content Production:</h4>
+                        <ul>
+                            <li>Publish 3-4 detailed reviews weekly</li>
+                            <li>Include affiliate links to tools</li>
+                            <li>Focus on SEO optimization</li>
+                        </ul>`,
+                        `<h3>Revenue Growth</h3>
+                        <ul>
+                            <li><strong>Month 3-6:</strong> $200-$500/month</li>
+                            <li><strong>Month 7-12:</strong> $1,000-$3,000/month</li>
+                            <li><strong>Year 2+:</strong> $5,000-$10,000/month</li>
+                        </ul>
+                        <h4>Time Investment:</h4>
+                        <ul>
+                            <li><strong>Initial:</strong> 20 hours/week</li>
+                            <li><strong>After 6 months:</strong> 5-10 hours/week</li>
+                        </ul>`
+                    ]
+                }
+            };
+            
+            const selectedContent = content[strategy];
+            
+            let tabsHTML = '<div class="tabs">';
+            selectedContent.tabs.forEach((tab, index) => {
+                tabsHTML += `<button class="tab ${index === 0 ? 'active' : ''}" onclick="switchTab(${index})">${tab}</button>`;
+            });
+            tabsHTML += '</div>';
+            
+            let contentHTML = '<div class="tab-contents">';
+            selectedContent.content.forEach((content, index) => {
+                contentHTML += `<div class="tab-content ${index === 0 ? 'active' : 'id="tab-${index}"`}">${content}</div>`;
+            });
+            contentHTML += '</div>';
+            
+            modalBody.innerHTML = `
+                <h2>${selectedContent.title}</h2>
+                ${tabsHTML}
+                ${contentHTML}
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            contents.forEach((content, i) => {
+                if (i === index) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.strategy-card, .timeline-item, .skill-item, .resource-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
